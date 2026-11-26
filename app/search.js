@@ -1,25 +1,32 @@
-// search.js — filters the indicator index table on the Overview page.
-// It works on the rows already in the page, hides the ones that do not
-// match the query, and updates the visible count. No network, no data file.
+// search.js — the fact finder on the Start page. It only works with the
+// rows already printed in the page: typing narrows them, clearing the
+// box brings them all back, and the line under the box reports how
+// many of the facts are still visible. No network, no data file.
 
 (function () {
-  var input = document.querySelector('#indicator-search');
-  var table = document.querySelector('#indicator-index');
-  if (!input || !table) return;
-  var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
-  var count = document.querySelector('#indicator-count');
+  'use strict';
 
-  function applyFilter() {
-    var q = input.value.trim().toLowerCase();
-    var shown = 0;
-    rows.forEach(function (row) {
-      var hit = q === '' || row.textContent.toLowerCase().indexOf(q) !== -1;
-      row.style.display = hit ? '' : 'none';
-      if (hit) shown += 1;
+  var box = document.querySelector('#fact-finder');
+  var grid = document.querySelector('#fact-grid');
+  if (!box || !grid) return;
+
+  var entries = Array.prototype.slice.call(grid.querySelectorAll('tbody tr'));
+  var tally = document.querySelector('#fact-tally');
+  var total = entries.length;
+
+  function refresh() {
+    var needle = box.value.trim().toLowerCase();
+    var visible = 0;
+    entries.forEach(function (row) {
+      var match = needle === '' || row.textContent.toLowerCase().indexOf(needle) !== -1;
+      row.hidden = !match;
+      if (match) visible += 1;
     });
-    if (count) count.textContent = shown + ' of ' + rows.length + ' indicators shown';
+    if (tally) {
+      tally.textContent = visible + ' of ' + total + ' facts shown';
+    }
   }
 
-  input.addEventListener('input', applyFilter);
-  applyFilter();
+  box.addEventListener('input', refresh);
+  refresh();
 })();

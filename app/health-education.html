@@ -1,83 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Health &amp; Education — Singapore in Numbers</title>
-<meta name="description" content="Singapore's health and education: life expectancy 84.1 years, infant mortality 2.2 per 1,000, 97.6% literacy, 64.8% of residents 25+ with post-secondary qualifications. Every figure with source and year.">
+<title>Health &amp; schooling — Singapore by the Numbers</title>
+<meta name="description" content="Singapore's health and schooling: life expectancy 84.1 years, infant mortality 2.2 per 1,000, literacy 97.6%, 64.8% of residents 25+ with a post-secondary qualification. Each figure shown with its publisher and year.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><a href="index.html">SG in Numbers<span class="dot">.</span></a></div>
-  <div class="tagline">Singapore's statistics, in plain sight — every figure with its source and year</div>
+<header class="masthead">
+  <p class="wordmark"><a href="index.html">SG <em>by the</em> Numbers</a></p>
+  <p class="masthead-note">Singapore's official figures, gathered in one place — each number shown with who published it and when.</p>
 </header>
-<nav class="main" aria-label="Sections">
-  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">☰ Sections</button>
-  <ul id="nav-list">
-    <li><a href="index.html">Overview</a></li>
-    <li><a href="population.html">Population</a></li>
-    <li><a href="economy.html">Economy</a></li>
-    <li><a href="labour.html">Labour</a></li>
-    <li><a href="prices.html">Prices</a></li>
-    <li><a href="housing.html">Housing</a></li>
-    <li><a href="health-education.html" aria-current="page">Health &amp; Education</a></li>
-  </ul>
+<nav class="rail" aria-label="Topics">
+  <details class="rail-menu" open>
+    <summary>Topics</summary>
+    <ol>
+      <li><a href="index.html">Start here</a></li>
+      <li><a href="population.html">People</a></li>
+      <li><a href="economy.html">Economy</a></li>
+      <li><a href="labour.html">Work &amp; pay</a></li>
+      <li><a href="prices.html">Prices</a></li>
+      <li><a href="housing.html">Homes</a></li>
+      <li><a href="health-education.html" aria-current="page">Health &amp; schooling</a></li>
+    </ol>
+  </details>
 </nav>
 
-<main class="wrap">
-  <p class="eyebrow">Health &amp; Education</p>
+<main class="page">
+  <p class="kicker">Health &amp; schooling</p>
   <h1>Long lives, schooled lives</h1>
-  <p class="lede">A newborn in Singapore can expect to live 84.1 years, and 2.2 of every 1,000 babies do not reach their first birthday — among the lowest infant mortality rates in the world. Almost everyone can read: 97.6% of residents aged 15 and over are literate, and nearly two in three residents aged 25 and over hold a post-secondary or higher qualification.</p>
+  <p class="intro">A newborn in Singapore can expect to live 84.1 years, and 2.2 of every 1,000 babies do not reach their first birthday — among the lowest infant mortality rates in the world. Almost everyone can read: 97.6% of residents aged 15 and over are literate, and nearly two in three residents aged 25 and over hold a post-secondary or higher qualification.</p>
 
-  <section aria-label="Headline figures">
-    <div class="kpis">
-      <div class="kpi"><div class="num">84.1</div><div class="lbl">Life expectancy, years</div><div class="src">2023 · Dept. of Statistics</div></div>
-      <div class="kpi teal"><div class="num">2.2</div><div class="lbl">Infant deaths per 1,000 births</div><div class="src">2024 · World Bank</div></div>
-      <div class="kpi gold"><div class="num">97.6%</div><div class="lbl">Literacy, residents 15+</div><div class="src">2024 · Dept. of Statistics</div></div>
-      <div class="kpi navy"><div class="num">64.8%</div><div class="lbl">Residents 25+ with post-secondary qualification</div><div class="src">2025 · Dept. of Statistics (GHS)</div></div>
-    </div>
+  <section aria-label="Headline numbers">
+    <ul class="statgrid">
+      <li class="stat"><span class="stat-value">84.1</span><span class="stat-name">Years of life expected</span><span class="stat-provenance">2023 · Dept. of Statistics</span></li>
+      <li class="stat"><span class="stat-value">2.2</span><span class="stat-name">Infant deaths per 1,000 births</span><span class="stat-provenance">2024 · World Bank</span></li>
+      <li class="stat"><span class="stat-value">97.6%</span><span class="stat-name">Can read, residents 15+</span><span class="stat-provenance">2024 · Dept. of Statistics</span></li>
+      <li class="stat"><span class="stat-value">64.8%</span><span class="stat-name">Residents 25+ with a post-secondary qualification</span><span class="stat-provenance">2025 · Dept. of Statistics (GHS)</span></li>
+    </ul>
   </section>
 
   <h2>Health</h2>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Measure</th><th class="num">Value</th><th>Year</th><th>Source</th></tr></thead>
+  <div class="scroll">
+    <table class="datatable">
+      <thead><tr><th>Measure</th><th class="figure-cell">Value</th><th>Year</th><th>Published by</th></tr></thead>
       <tbody>
-        <tr><td>Life expectancy at birth</td><td class="num">84.1 years</td><td>2023</td><td>Dept. of Statistics</td></tr>
-        <tr><td>Infant mortality rate</td><td class="num">2.2 per 1,000 live births</td><td>2024</td><td>World Bank</td></tr>
-        <tr><td>Health expenditure</td><td class="num">4.5% of GDP</td><td>2023</td><td>World Bank</td></tr>
+        <tr><td>Life expectancy at birth</td><td class="figure-cell">84.1 years</td><td>2023</td><td>Dept. of Statistics</td></tr>
+        <tr><td>Infant mortality rate</td><td class="figure-cell">2.2 per 1,000 live births</td><td>2024</td><td>World Bank</td></tr>
+        <tr><td>Health expenditure</td><td class="figure-cell">4.5% of GDP</td><td>2023</td><td>World Bank</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Singapore spends a small share of GDP on health by rich-country standards — 4.5% in 2023 — and gets long lives for it. The combination of long life expectancy and very low infant mortality is the standard summary of a population's health, and Singapore sits near the top of the world on both.</p>
+  <p>Singapore spends a small share of GDP on health by rich-country standards — 4.5% in 2023 — and gets long lives for it. Long life expectancy together with very low infant mortality is the standard shorthand for a population's health, and Singapore sits near the top of the world on both.</p>
 
-  <h2>Education</h2>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Measure</th><th class="num">Value</th><th>Year</th><th>Source</th></tr></thead>
+  <h2>Schooling</h2>
+  <div class="scroll">
+    <table class="datatable">
+      <thead><tr><th>Measure</th><th class="figure-cell">Value</th><th>Year</th><th>Published by</th></tr></thead>
       <tbody>
-        <tr><td>Literacy rate, residents aged 15+</td><td class="num">97.6%</td><td>2024</td><td>Dept. of Statistics</td></tr>
-        <tr><td>Residents 25+ with post-secondary or higher qualification</td><td class="num">58.3%</td><td>2020</td><td>Dept. of Statistics (GHS)</td></tr>
-        <tr><td>Residents 25+ with post-secondary or higher qualification</td><td class="num">64.8%</td><td>2025</td><td>Dept. of Statistics (GHS 2025)</td></tr>
-        <tr><td>Internet users</td><td class="num">94.4% of population</td><td>2024</td><td>World Bank</td></tr>
+        <tr><td>Literacy rate, residents aged 15+</td><td class="figure-cell">97.6%</td><td>2024</td><td>Dept. of Statistics</td></tr>
+        <tr><td>Residents 25+ with post-secondary or higher qualification</td><td class="figure-cell">58.3%</td><td>2020</td><td>Dept. of Statistics (GHS)</td></tr>
+        <tr><td>Residents 25+ with post-secondary or higher qualification</td><td class="figure-cell">64.8%</td><td>2025</td><td>Dept. of Statistics (GHS 2025)</td></tr>
+        <tr><td>Internet users</td><td class="figure-cell">94.4% of population</td><td>2024</td><td>World Bank</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Educational attainment rose fast: the share of residents aged 25 and over with a post-secondary or higher qualification climbed from 58.3% in 2020 to 64.8% in 2025 (Dept. of Statistics, General Household Survey 2025). Schooling itself is near-universal — primary enrolment is effectively 100% on a gross basis (World Bank, 2023) — and 94.4% of the population used the internet in 2024.</p>
 
-  <div class="note"><strong>What “post-secondary” covers.</strong> It means a polytechnic diploma, an ITE certificate at the higher levels, a university degree or an equivalent professional qualification. The 64.8% figure counts residents aged 25 and over in 2025; younger cohorts are higher still, because each generation has been schooled longer than the last.</div>
+  <h3>Qualifications climbed fast</h3>
+  <p>The share of residents aged 25 and over with a post-secondary or higher qualification rose from 58.3% in 2020 to 64.8% in 2025 (Dept. of Statistics, General Household Survey 2025).</p>
+  <div class="meter">
+    <div class="meter-row"><span>2020</span><span>58.3%</span></div>
+    <div class="meter-track"><div class="meter-fill alt" style="width:58.3%"></div></div>
+  </div>
+  <div class="meter">
+    <div class="meter-row"><span>2025</span><span>64.8%</span></div>
+    <div class="meter-track"><div class="meter-fill" style="width:64.8%"></div></div>
+  </div>
+  <p>Schooling itself is near-universal — primary enrolment is effectively 100% on a gross basis (World Bank, 2023) — and 94.4% of the population used the internet in 2024.</p>
 
-  <section class="sources" aria-label="Sources">
-    <h2>Sources</h2>
+  <aside class="callout"><strong>What “post-secondary” covers.</strong> It means a polytechnic diploma, an ITE certificate at the higher levels, a university degree or an equivalent professional qualification. The 64.8% figure counts residents aged 25 and over in 2025; younger cohorts are higher still, because each generation has been schooled longer than the last.</aside>
+
+  <section class="sourcelist" aria-label="Sources">
+    <h2>Where the numbers come from</h2>
     <ul>
       <li>Department of Statistics Singapore — complete life tables 2023; General Household Survey 2025 (education, literacy).</li>
       <li>World Bank — World Development Indicators (infant mortality 2024; health expenditure 2023; internet users 2024; enrolment 2023).</li>
     </ul>
   </section>
 
-  <footer class="site">
-    SG in Numbers · Singapore's statistics, in plain sight · <a href="#" data-back-to-top>Back to top ↑</a>
+  <footer class="pagefoot">
+    SG by the Numbers · Singapore's official figures, gathered in one place · <a href="#" data-top-link>Back to top ↑</a>
   </footer>
 </main>
 <script src="nav.js"></script>

@@ -1,197 +1,257 @@
-/* SG in Numbers — the single stylesheet for every page of the site.
-   System font stacks only: no font, image or stylesheet is fetched from
-   the network, so the pages render the same offline as online. */
+/* Singapore by the Numbers — the only stylesheet for the whole site.
+   Everything on these pages is self-contained: system fonts, inline SVG
+   and CSS bars for the graphics, no files fetched from anywhere else,
+   so the pages look identical with or without a network connection. */
 
 :root {
-  --ink: #14213d;
-  --red: #c8102e;
-  --paper: #faf7f1;
-  --card: #ffffff;
-  --muted: #5b6470;
-  --line: #e3ddd2;
-  --teal: #0e7c6b;
-  --gold: #b98a1d;
-  --radius: 10px;
+  --page: #f4f1e8;
+  --panel: #fffdf8;
+  --text: #22303a;
+  --soft: #5d6b76;
+  --rule: #d9d2c2;
+  --pine: #14532d;
+  --pine-deep: #0d3b20;
+  --ember: #b3261e;
+  --amber: #b45309;
+  --sky: #2563eb;
+  --sand: #efe7d3;
+  --mint: #e3efe7;
+  --rose: #fbe9e7;
+  --corner: 12px;
 }
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
-h1, h2, h3, .brand {
-  font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.2;
+h1, h2, h3, .wordmark {
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  line-height: 1.25;
+  color: var(--pine-deep);
 }
 
-a { color: var(--red); }
-a:visited { color: #8f0b20; }
-
-/* ---- top bar ---- */
-.topbar {
-  background: var(--ink);
-  color: #fff;
-  padding: 10px 20px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  align-items: baseline;
-  justify-content: space-between;
+a { color: var(--ember); }
+a:visited { color: #7f1d18; }
+a:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
 }
-.brand { font-size: 22px; font-weight: 700; letter-spacing: .2px; }
-.brand a { color: #fff; text-decoration: none; }
-.brand .dot { color: var(--red); }
-.topbar .tagline { font-size: 13px; color: #c9d2de; }
 
-/* ---- section navigation ---- */
-nav.main {
-  background: #fff;
-  border-bottom: 2px solid var(--red);
-  padding: 0 12px;
+/* ---------- masthead ---------- */
+.masthead {
+  background: var(--pine-deep);
+  color: #eaf2ec;
+  padding: 18px 22px 16px;
+}
+.wordmark { margin: 0; font-size: 26px; font-weight: 700; }
+.wordmark a { color: #fff; text-decoration: none; }
+.wordmark em { font-style: normal; color: #f0b429; }
+.masthead-note { margin: 4px 0 0; font-size: 14px; color: #bcd2c4; max-width: 76ch; }
+
+/* ---------- topic rail ---------- */
+.rail {
+  background: var(--panel);
+  border-bottom: 3px solid var(--ember);
+  padding: 0 14px;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
 }
-nav.main ul {
+.rail-menu { margin: 0; }
+.rail-menu > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 6px;
+  list-style: none;
+}
+.rail-menu > summary::-webkit-details-marker { display: none; }
+.rail-menu > summary::before { content: "☰ "; }
+.rail-menu ol {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0 6px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
+  flex-direction: column;
 }
-nav.main a {
+.rail-menu a {
   display: block;
-  padding: 11px 13px;
-  color: var(--ink);
+  padding: 9px 12px;
+  color: var(--text);
   text-decoration: none;
   font-weight: 600;
   font-size: 15px;
-  border-bottom: 3px solid transparent;
+  border-radius: 8px;
 }
-nav.main a:hover { background: #f3ece1; }
-nav.main a[aria-current="page"] { border-bottom-color: var(--red); color: var(--red); }
-.nav-toggle {
-  display: none;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 8px 12px;
-  font-size: 15px;
-  cursor: pointer;
-  margin: 8px 12px;
+.rail-menu a:hover { background: var(--sand); }
+.rail-menu a[aria-current="page"] { background: var(--rose); color: var(--ember); }
+
+/* ---------- page body ---------- */
+.page { max-width: 1040px; margin: 0 auto; padding: 22px 20px 44px; }
+.kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ember);
 }
+h1 { font-size: 36px; margin: 8px 0 10px; }
+.intro { font-size: 18px; color: #33424e; max-width: 72ch; margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 36px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--rule); }
+h3 { font-size: 18px; margin: 24px 0 6px; }
+p { margin: 0 0 12px; }
 
-/* ---- page shell ---- */
-.wrap { max-width: 1020px; margin: 0 auto; padding: 20px 20px 40px; }
-.lede { font-size: 18px; color: #33405a; max-width: 70ch; }
-h1 { font-size: 34px; margin: 6px 0 8px; }
-h2 { font-size: 23px; margin: 34px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-h3 { font-size: 18px; margin: 22px 0 8px; }
-.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; color: var(--red); margin: 0; }
-
-/* ---- headline KPI cards ---- */
-.kpis {
+/* ---------- stat cards ---------- */
+.statgrid {
+  list-style: none;
+  margin: 22px 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 20px 0;
+  gap: 14px;
 }
-.kpi {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--red);
-  border-radius: var(--radius);
-  padding: 14px 16px;
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--ember);
+  border-radius: var(--corner);
+  padding: 16px 16px 14px;
 }
-.kpi.teal { border-top-color: var(--teal); }
-.kpi.gold { border-top-color: var(--gold); }
-.kpi.navy { border-top-color: var(--ink); }
-.kpi .num { font-family: Georgia, serif; font-size: 30px; font-weight: 700; line-height: 1.1; }
-.kpi .lbl { font-size: 14px; font-weight: 600; margin-top: 4px; }
-.kpi .src { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-/* ---- inline SVG charts ---- */
-.chart {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-  margin: 16px 0;
+.stat:nth-child(2) { border-left-color: var(--pine); }
+.stat:nth-child(3) { border-left-color: var(--amber); }
+.stat:nth-child(4) { border-left-color: var(--sky); }
+.stat-value {
+  display: block;
+  font-family: "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--pine-deep);
 }
-.chart figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
-.chart svg { width: 100%; height: auto; display: block; }
-.chart .bar-lbl { font-size: 12px; fill: var(--muted); }
-.chart .bar-val { font-size: 13px; font-weight: 700; fill: var(--ink); }
-.chart .axis { stroke: var(--line); stroke-width: 1; }
+.stat-name { display: block; font-size: 14px; font-weight: 700; margin-top: 5px; }
+.stat-provenance { display: block; font-size: 12px; color: var(--soft); margin-top: 2px; }
 
-/* ---- tables ---- */
-table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 15px; }
-th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { background: var(--ink); color: #fff; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-tr:last-child td { border-bottom: none; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 14px 0; }
-.table-wrap table { border: none; }
-
-/* ---- notes, sources, footer ---- */
-.note {
-  background: #fdf3e7;
-  border-left: 4px solid var(--gold);
-  border-radius: 0 var(--radius) var(--radius) 0;
-  padding: 12px 16px;
+/* ---------- figures & charts ---------- */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.figure {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--corner);
+  padding: 18px 20px 14px;
   margin: 18px 0;
+}
+.figure-title { border: none; margin: 0 0 6px; padding: 0; font-size: 20px; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure-note { font-size: 13px; color: var(--soft); margin: 10px 0 0; }
+.tick { font-size: 12px; fill: var(--soft); }
+.point-label { font-size: 13px; font-weight: 700; fill: var(--text); }
+.gridline { stroke: var(--rule); stroke-width: 1; }
+.zeroline { stroke: #9aa5ad; stroke-width: 1.5; }
+.trend { fill: none; stroke: var(--pine); stroke-width: 3; stroke-linejoin: round; }
+.trend-red { fill: none; stroke: var(--ember); stroke-width: 3; stroke-linejoin: round; }
+.dot { fill: var(--panel); stroke: var(--pine); stroke-width: 3; }
+.dot-red { fill: var(--panel); stroke: var(--ember); stroke-width: 3; }
+.stem { stroke: var(--pine); stroke-width: 2; }
+.bubble { fill: var(--pine); }
+.bubble-neg { fill: var(--soft); }
+
+/* ---------- CSS bars (composition charts) ---------- */
+.segments { display: flex; height: 40px; border-radius: 8px; overflow: hidden; margin: 10px 0 6px; }
+.segments span { display: block; height: 100%; }
+.seg-a { background: var(--pine-deep); }
+.seg-b { background: var(--pine); }
+.seg-c { background: var(--ember); }
+.seg-d { background: var(--amber); }
+.legend { list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; }
+.legend li { margin: 3px 0; }
+.legend i {
+  display: inline-block;
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  margin-right: 7px;
+  vertical-align: -1px;
+}
+.meter { margin: 12px 0; }
+.meter-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+.meter-track { height: 14px; background: var(--sand); border-radius: 7px; overflow: hidden; margin-top: 4px; }
+.meter-fill { height: 100%; background: var(--pine); border-radius: 7px; }
+.meter-fill.alt { background: var(--amber); }
+.meter-fill.red { background: var(--ember); }
+
+/* ---------- tables ---------- */
+.scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--corner); margin: 16px 0; }
+.datatable { width: 100%; border-collapse: collapse; background: var(--panel); font-size: 15px; }
+.datatable th, .datatable td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.datatable thead th { background: var(--pine-deep); color: #fff; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.datatable tbody tr:last-child td { border-bottom: none; }
+.datatable tbody tr:nth-child(even) td { background: #faf8f2; }
+.datatable .figure-cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.datatable th.figure-cell { text-align: right; }
+
+/* ---------- finder (Overview search) ---------- */
+.finder { margin: 16px 0 4px; }
+.finder-field {
+  width: 100%;
+  max-width: 540px;
+  padding: 12px 15px;
+  font-size: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  background: var(--panel);
+}
+.finder-count { font-size: 13px; color: var(--soft); margin-top: 6px; }
+
+/* ---------- callout, sources, footer ---------- */
+.callout {
+  background: var(--mint);
+  border: 1px solid #bcd8c6;
+  border-radius: var(--corner);
+  padding: 14px 18px;
+  margin: 20px 0;
   font-size: 15px;
 }
-.sources {
-  background: #eef2f6;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 14px 18px;
+.callout.warm { background: #fdf3e3; border-color: #e8cf9f; }
+.sourcelist {
+  background: #e9eef2;
+  border: 1px solid var(--rule);
+  border-radius: var(--corner);
+  padding: 16px 20px;
   font-size: 14px;
-  margin-top: 28px;
+  margin-top: 30px;
 }
-.sources h2 { border: none; margin: 0 0 6px; font-size: 17px; }
-.sources ul { margin: 6px 0; padding-left: 20px; }
-footer.site {
-  border-top: 1px solid var(--line);
-  margin-top: 36px;
+.sourcelist h2 { border: none; margin: 0 0 8px; padding: 0; font-size: 18px; }
+.sourcelist ul { margin: 6px 0; padding-left: 20px; }
+.pagefoot {
+  border-top: 1px solid var(--rule);
+  margin-top: 38px;
   padding-top: 14px;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--soft);
 }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.two-col > * { min-width: 0; }
 
-/* ---- indicator search (Overview page) ---- */
-.search-box { margin: 14px 0 4px; }
-.search-box input {
-  width: 100%;
-  max-width: 520px;
-  padding: 11px 14px;
-  font-size: 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
+/* ---------- small screens ---------- */
+@media (min-width: 761px) {
+  .rail-menu > summary { display: none; }
+  .rail-menu ol { flex-direction: row; flex-wrap: wrap; padding: 0; }
+  .rail-menu a { padding: 12px 14px; }
 }
-.search-box input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
-.search-hint { font-size: 13px; color: var(--muted); }
 
-/* ---- phone layout ---- */
 @media (max-width: 760px) {
-  h1 { font-size: 27px; }
-  .kpis { grid-template-columns: repeat(2, 1fr); }
-  .two-col { grid-template-columns: 1fr; }
-  .nav-toggle { display: block; }
-  nav.main ul { display: none; flex-direction: column; }
-  nav.main.open ul { display: flex; }
-  nav.main a { padding: 10px 13px; }
-  .wrap { padding: 14px 14px 30px; }
-  .kpi .num { font-size: 24px; }
+  h1 { font-size: 28px; }
+  .statgrid { grid-template-columns: repeat(2, 1fr); }
+  .pair { grid-template-columns: 1fr; }
+  .page { padding: 16px 14px 32px; }
+  .stat-value { font-size: 25px; }
+  .masthead { padding: 14px 16px 12px; }
+  .wordmark { font-size: 22px; }
 }

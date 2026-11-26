@@ -1,20 +1,32 @@
-// nav.js — the site's only navigation behaviour: the mobile menu toggle
-// and the "back to top" footer link. The desktop nav is plain links; this
-// file adds behaviour only, never content, and fetches nothing.
+// nav.js — small behaviours for the whole site: the topic menu starts
+// folded on narrow screens (wide screens show it through CSS alone),
+// picking a topic folds it again, and the footer link scrolls home.
+// No content lives here and nothing is fetched over the network.
 
 (function () {
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('nav.main');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  'use strict';
+
+  var menu = document.querySelector('.rail-menu');
+  var narrow = window.matchMedia('(max-width: 760px)');
+
+  function foldForWidth() {
+    if (menu) menu.open = !narrow.matches;
+  }
+  foldForWidth();
+  if (typeof narrow.addEventListener === 'function') {
+    narrow.addEventListener('change', foldForWidth);
+  }
+
+  if (menu) {
+    menu.addEventListener('click', function (event) {
+      var link = event.target.closest('a');
+      if (link && narrow.matches) menu.open = false;
     });
   }
 
-  var top = document.querySelector('[data-back-to-top]');
-  if (top) {
-    top.addEventListener('click', function (event) {
+  var home = document.querySelector('[data-top-link]');
+  if (home) {
+    home.addEventListener('click', function (event) {
       event.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });

@@ -1,77 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Labour — Singapore in Numbers</title>
-<meta name="description" content="Singapore's labour market: 4.05 million employed, 2.0% overall unemployment, 69.8% participation, median pay S$5,500 a month. Every figure with source and year.">
+<title>Work &amp; pay — Singapore by the Numbers</title>
+<meta name="description" content="Singapore's labour market: 4.05 million employed, 2.0% overall unemployment, 69.8% in the labour force, typical pay S$5,500 a month. Each figure shown with its publisher and year.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><a href="index.html">SG in Numbers<span class="dot">.</span></a></div>
-  <div class="tagline">Singapore's statistics, in plain sight — every figure with its source and year</div>
+<header class="masthead">
+  <p class="wordmark"><a href="index.html">SG <em>by the</em> Numbers</a></p>
+  <p class="masthead-note">Singapore's official figures, gathered in one place — each number shown with who published it and when.</p>
 </header>
-<nav class="main" aria-label="Sections">
-  <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">☰ Sections</button>
-  <ul id="nav-list">
-    <li><a href="index.html">Overview</a></li>
-    <li><a href="population.html">Population</a></li>
-    <li><a href="economy.html">Economy</a></li>
-    <li><a href="labour.html" aria-current="page">Labour</a></li>
-    <li><a href="prices.html">Prices</a></li>
-    <li><a href="housing.html">Housing</a></li>
-    <li><a href="health-education.html">Health &amp; Education</a></li>
-  </ul>
+<nav class="rail" aria-label="Topics">
+  <details class="rail-menu" open>
+    <summary>Topics</summary>
+    <ol>
+      <li><a href="index.html">Start here</a></li>
+      <li><a href="population.html">People</a></li>
+      <li><a href="economy.html">Economy</a></li>
+      <li><a href="labour.html" aria-current="page">Work &amp; pay</a></li>
+      <li><a href="prices.html">Prices</a></li>
+      <li><a href="housing.html">Homes</a></li>
+      <li><a href="health-education.html">Health &amp; schooling</a></li>
+    </ol>
+  </details>
 </nav>
 
-<main class="wrap">
-  <p class="eyebrow">Labour</p>
-  <h1>Work pays, and almost everyone who wants a job has one</h1>
-  <p class="lede">Employment reached 4.05 million at the end of 2024, and the overall unemployment rate was 2.0% — the level Singapore records in non-recessionary years. Seven in ten residents aged 15 and over are in the labour force. The typical full-time resident worker earned S$5,500 a month in 2024.</p>
+<main class="page">
+  <p class="kicker">Work &amp; pay</p>
+  <h1>Jobs are plentiful, and pay keeps rising</h1>
+  <p class="intro">Employment stood at 4.05 million at the end of 2024, and overall unemployment was 2.0% — the rate Singapore records in ordinary, non-recession years. Seven in ten residents aged 15 and over are in the labour force, and the typical full-time resident worker took home S$5,500 a month in 2024.</p>
 
-  <section aria-label="Headline figures">
-    <div class="kpis">
-      <div class="kpi"><div class="num">4.05m</div><div class="lbl">Employment</div><div class="src">Dec 2024 · Min. of Trade &amp; Industry</div></div>
-      <div class="kpi teal"><div class="num">2.0%</div><div class="lbl">Overall unemployment</div><div class="src">2024 · Min. of Manpower</div></div>
-      <div class="kpi gold"><div class="num">69.8%</div><div class="lbl">Labour force participation</div><div class="src">2024 · Min. of Manpower</div></div>
-      <div class="kpi navy"><div class="num">S$5,500</div><div class="lbl">Median monthly income from work</div><div class="src">2024 · Min. of Manpower</div></div>
-    </div>
+  <section aria-label="Headline numbers">
+    <ul class="statgrid">
+      <li class="stat"><span class="stat-value">4.05m</span><span class="stat-name">People employed</span><span class="stat-provenance">Dec 2024 · Min. of Trade &amp; Industry</span></li>
+      <li class="stat"><span class="stat-value">2.0%</span><span class="stat-name">Overall unemployment</span><span class="stat-provenance">2024 · Min. of Manpower</span></li>
+      <li class="stat"><span class="stat-value">69.8%</span><span class="stat-name">In the labour force</span><span class="stat-provenance">2024 · Min. of Manpower</span></li>
+      <li class="stat"><span class="stat-value">S$5,500</span><span class="stat-name">Typical monthly pay</span><span class="stat-provenance">2024 · Min. of Manpower</span></li>
+    </ul>
   </section>
 
-  <h2>Unemployment, 2020–2024</h2>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Year</th><th class="num">Unemployment rate</th><th>Reading</th></tr></thead>
+  <figure class="figure">
+    <h2 class="figure-title">Unemployment, 2020–2024</h2>
+    <svg viewBox="0 0 560 240" role="img" aria-label="Line chart: unemployment as a share of the labour force, ILO modelled estimate — 2020: 4.1 percent, 2021: 4.6, 2022: 3.6, 2023: 3.4, 2024: 3.2">
+      <line class="gridline" x1="40" y1="60" x2="530" y2="60"></line>
+      <line class="gridline" x1="40" y1="130" x2="530" y2="130"></line>
+      <line class="gridline" x1="40" y1="200" x2="530" y2="200"></line>
+      <polyline class="trend-red" points="50,107 165,64 280,149 395,166 510,183"></polyline>
+      <circle class="dot-red" cx="50" cy="107" r="6"></circle>
+      <circle class="dot-red" cx="165" cy="64" r="6"></circle>
+      <circle class="dot-red" cx="280" cy="149" r="6"></circle>
+      <circle class="dot-red" cx="395" cy="166" r="6"></circle>
+      <circle class="dot-red" cx="510" cy="183" r="6"></circle>
+      <text class="point-label" x="50" y="90" text-anchor="middle">4.1%</text>
+      <text class="point-label" x="165" y="47" text-anchor="middle">4.6%</text>
+      <text class="point-label" x="280" y="132" text-anchor="middle">3.6%</text>
+      <text class="point-label" x="395" y="149" text-anchor="middle">3.4%</text>
+      <text class="point-label" x="510" y="166" text-anchor="middle">3.2%</text>
+      <text class="tick" x="50" y="226" text-anchor="middle">2020</text>
+      <text class="tick" x="165" y="226" text-anchor="middle">2021</text>
+      <text class="tick" x="280" y="226" text-anchor="middle">2022</text>
+      <text class="tick" x="395" y="226" text-anchor="middle">2023</text>
+      <text class="tick" x="510" y="226" text-anchor="middle">2024</text>
+    </svg>
+    <p class="figure-note">Unemployment, % of the total labour force, ILO modelled estimate — the series that lets countries be compared on the same basis. It runs above the Ministry of Manpower's survey-based overall rate (2.0% in 2024) because the two are measured differently. Source: World Bank, World Development Indicators.</p>
+  </figure>
+
+  <h2>What households bring in</h2>
+  <div class="scroll">
+    <table class="datatable">
+      <thead><tr><th>Measure</th><th class="figure-cell">Value</th><th>Year</th><th>Published by</th></tr></thead>
       <tbody>
-        <tr><td>2020</td><td class="num">4.1%</td><td>Pandemic peak</td></tr>
-        <tr><td>2021</td><td class="num">4.6%</td><td>Highest of the five years</td></tr>
-        <tr><td>2022</td><td class="num">3.6%</td><td>Recovery under way</td></tr>
-        <tr><td>2023</td><td class="num">3.4%</td><td>Near normal</td></tr>
-        <tr><td>2024</td><td class="num">3.2%</td><td>Low by world standards</td></tr>
+        <tr><td>Median monthly income from work (full-time resident worker)</td><td class="figure-cell">S$5,500</td><td>2024</td><td>Min. of Manpower</td></tr>
+        <tr><td>Median monthly household market income</td><td class="figure-cell">S$12,446</td><td>2025</td><td>Dept. of Statistics (GHS 2025)</td></tr>
+        <tr><td>Median monthly household market income per household member</td><td class="figure-cell">S$4,160</td><td>2025</td><td>Dept. of Statistics (GHS 2025)</td></tr>
+        <tr><td>Gini coefficient, after government transfers</td><td class="figure-cell">0.371</td><td>2023</td><td>Dept. of Statistics</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="search-hint">Source: World Bank, World Development Indicators — ILO modelled estimate, % of total labour force. This modelled series runs higher than the Ministry of Manpower's survey-based overall rate (2.0% in 2024) because the two are measured differently; the resident rate, which excludes non-residents, is higher than the overall rate in both series.</p>
+  <p>Household market income grew 6.5% a year in nominal terms between 2020 and 2025 (3.2% a year in real terms), climbing from S$9,099 to S$12,446 a month. Counting each household member separately, income grew 7.1% a year nominally, from S$2,952 to S$4,160 (Dept. of Statistics, General Household Survey 2025).</p>
 
-  <h2>What households earn</h2>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Measure</th><th class="num">Value</th><th>Year</th><th>Source</th></tr></thead>
-      <tbody>
-        <tr><td>Median monthly income from work (full-time resident worker)</td><td class="num">S$5,500</td><td>2024</td><td>Min. of Manpower</td></tr>
-        <tr><td>Median monthly household market income</td><td class="num">S$12,446</td><td>2025</td><td>Dept. of Statistics (GHS 2025)</td></tr>
-        <tr><td>Median monthly household market income per household member</td><td class="num">S$4,160</td><td>2025</td><td>Dept. of Statistics (GHS 2025)</td></tr>
-        <tr><td>Gini coefficient, after government transfers</td><td class="num">0.371</td><td>2023</td><td>Dept. of Statistics</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Household market income grew 6.5% a year in nominal terms between 2020 and 2025 (3.2% a year in real terms), from S$9,099 to S$12,446 a month. After accounting for household size, income per member grew 7.1% a year nominally, from S$2,952 to S$4,160 (Dept. of Statistics, General Household Survey 2025).</p>
+  <aside class="callout"><strong>Two jobless rates, one job market.</strong> The Ministry of Manpower's overall rate (2.0% in 2024) counts everyone working here, non-residents included, and is the number quoted in Singapore. The World Bank's ILO modelled series (3.2% in 2024) exists so countries can be compared on the same basis. Quote the MOM figure for Singapore; quote the ILO figure only when comparing countries. The resident rate, which leaves non-residents out, sits above the overall rate in both series.</aside>
 
-  <div class="note"><strong>Two unemployment rates, one labour market.</strong> The Ministry of Manpower's overall rate (2.0% in 2024) counts everyone working here, including non-residents, and is the number quoted in Singapore. The World Bank's ILO modelled series (3.2% in 2024) exists so countries can be compared on the same basis. Quote the MOM figure for Singapore; quote the ILO figure only when comparing countries.</div>
-
-  <section class="sources" aria-label="Sources">
-    <h2>Sources</h2>
+  <section class="sourcelist" aria-label="Sources">
+    <h2>Where the numbers come from</h2>
     <ul>
       <li>Ministry of Manpower — Labour Market Reports 2024 (overall unemployment 2.0%, participation 69.8%, median income S$5,500).</li>
       <li>Ministry of Trade and Industry — Economic Survey of Singapore 2024 (employment 4.05 million, Dec 2024).</li>
@@ -80,8 +93,8 @@
     </ul>
   </section>
 
-  <footer class="site">
-    SG in Numbers · Singapore's statistics, in plain sight · <a href="#" data-back-to-top>Back to top ↑</a>
+  <footer class="pagefoot">
+    SG by the Numbers · Singapore's official figures, gathered in one place · <a href="#" data-top-link>Back to top ↑</a>
   </footer>
 </main>
 <script src="nav.js"></script>
