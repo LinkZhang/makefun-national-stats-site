@@ -1,5 +1,6 @@
-/* SG in Numbers — one stylesheet for the whole site.
-   System fonts only: nothing is fetched from the network. */
+/* SG in Numbers — the single stylesheet for every page of the site.
+   System font stacks only: no font, image or stylesheet is fetched from
+   the network, so the pages render the same offline as online. */
 
 :root {
   --ink: #14213d;
@@ -48,7 +49,7 @@ a:visited { color: #8f0b20; }
 .brand .dot { color: var(--red); }
 .topbar .tagline { font-size: 13px; color: #c9d2de; }
 
-/* ---- navigation ---- */
+/* ---- section navigation ---- */
 nav.main {
   background: #fff;
   border-bottom: 2px solid var(--red);
@@ -95,7 +96,7 @@ h2 { font-size: 23px; margin: 34px 0 10px; border-bottom: 1px solid var(--line);
 h3 { font-size: 18px; margin: 22px 0 8px; }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; color: var(--red); margin: 0; }
 
-/* ---- KPI cards ---- */
+/* ---- headline KPI cards ---- */
 .kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -116,7 +117,7 @@ h3 { font-size: 18px; margin: 22px 0 8px; }
 .kpi .lbl { font-size: 14px; font-weight: 600; margin-top: 4px; }
 .kpi .src { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-/* ---- charts ---- */
+/* ---- inline SVG charts ---- */
 .chart {
   background: var(--card);
   border: 1px solid var(--line);
@@ -139,7 +140,7 @@ tr:last-child td { border-bottom: none; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 14px 0; }
 .table-wrap table { border: none; }
 
-/* ---- notes, sources, callouts ---- */
+/* ---- notes, sources, footer ---- */
 .note {
   background: #fdf3e7;
   border-left: 4px solid var(--gold);
@@ -168,7 +169,7 @@ footer.site {
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .two-col > * { min-width: 0; }
 
-/* ---- search ---- */
+/* ---- indicator search (Overview page) ---- */
 .search-box { margin: 14px 0 4px; }
 .search-box input {
   width: 100%;

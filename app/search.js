@@ -1,6 +1,6 @@
-// search.js — one job: filter the indicator index table on the Overview page.
-// It reads the rows already in the page, hides the ones that do not match the
-// query, and updates the visible count. No network, no data file.
+// search.js — filters the indicator index table on the Overview page.
+// It works on the rows already in the page, hides the ones that do not
+// match the query, and updates the visible count. No network, no data file.
 
 (function () {
   var input = document.querySelector('#indicator-search');

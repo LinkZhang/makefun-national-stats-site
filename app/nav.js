@@ -1,5 +1,6 @@
-// nav.js — one job: the mobile menu toggle and the "back to top" link.
-// The desktop nav is plain links; this file only adds behaviour, never content.
+// nav.js — the site's only navigation behaviour: the mobile menu toggle
+// and the "back to top" footer link. The desktop nav is plain links; this
+// file adds behaviour only, never content, and fetches nothing.
 
 (function () {
   var toggle = document.querySelector('.nav-toggle');

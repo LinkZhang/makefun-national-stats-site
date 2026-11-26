@@ -1,13 +1,13 @@
-// SG in Numbers — hand-in program (Node 22, standard library only).
-// The site is this directory's app/ folder: plain static files a browser opens
-// at app/index.html (two small scripts, one stylesheet, no build step), its
-// content held in its own files — nothing it runs, styles or shows loads over
-// the network. This program copies app/ and screenshots/ from beside this
-// file to /output and writes /output/dossier.json, the summary the judge
-// reads (the screenshots, the first load's files and bytes, and the source),
-// with the vendored make.fun library. Leave vendor/makefun-frontend.ts as
-// it is: the scorer requires dossier.json to be byte for byte what its own
-// copy writes.
+// SG in Numbers — the hand-in program (Node 22, standard library only).
+// The site is this directory's app/ folder: plain static files a browser
+// opens at app/index.html (two small scripts, one stylesheet, no build
+// step). Everything it runs, styles or shows lives in its own files —
+// nothing is fetched over the network. This program copies app/ and
+// screenshots/ from beside this file to /output and writes
+// /output/dossier.json, the summary the judge reads (the screenshots, the
+// first load's files and bytes, and the source), using the vendored make.fun
+// library. Leave vendor/makefun-frontend.ts untouched: the scorer requires
+// dossier.json to be byte for byte what its own copy writes.
 //
 // Serve it locally with `node serve.ts` in the kit, or any static server
 // pointed at app/ (for example `python3 -m http.server --directory app`),
@@ -28,9 +28,9 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
 
-// Reviser gate self-check: the scorer refuses more than 4 screenshots or
-// any one over 256 KiB, so verify the count and sizes here, before copying,
-// rather than letting a bad screenshots/ folder reach the dossier build.
+// Self-check before copying: the scorer refuses more than 4 screenshots or
+// any one over 256 KiB, so verify the count and sizes here, before a bad
+// screenshots/ folder can reach the dossier build.
 const shotsDir = join(here, 'screenshots');
 const shots = readdirSync(shotsDir).filter((f) => !f.startsWith('.') && statSync(join(shotsDir, f)).isFile());
 if (shots.length < 3 || shots.length > 4) throw new Error(`screenshots: expected 3-4 images, found ${shots.length}`);
@@ -38,6 +38,15 @@ for (const f of shots) {
   const bytes = statSync(join(shotsDir, f)).size;
   if (bytes > 262144) throw new Error(`screenshots/${f}: ${bytes} bytes, over the 256 KiB cap`);
 }
+
+// Extra gate self-check (reviser, 2026-11-26): the scorer refuses an entry
+// whose app/index.html is missing or over 1 MiB, so verify the entry point
+// itself before copying anything. A missing or oversized index.html means
+// the site cannot load at all, and no dossier should be built from it.
+const indexPath = join(here, 'app', 'index.html');
+if (!existsSync(indexPath)) throw new Error('app/index.html: missing, the site has no entry point');
+const indexBytes = statSync(indexPath).size;
+if (indexBytes > 1048576) throw new Error(`app/index.html: ${indexBytes} bytes, over the 1 MiB cap`);
 
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
